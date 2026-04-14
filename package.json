@@ -1,0 +1,24 @@
+{
+  "name": "natal-interpretation-bundler",
+  "version": "1.0.0",
+  "description": "Lambda bundler for natal chart interpretation content",
+  "main": "dist/handler.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "start-local": "ts-node src/handler.ts",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1030.0",
+    "node-fetch": "^2.7.0",
+    "p-limit": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.161",
+    "@types/node": "^25.6.0",
+    "@types/p-limit": "^2.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}
