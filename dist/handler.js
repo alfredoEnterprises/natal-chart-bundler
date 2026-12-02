@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.handler = void 0;
 const client_s3_1 = require("@aws-sdk/client-s3");
 const p_limit_1 = __importDefault(require("p-limit"));
+const engineKey_1 = require("./engineKey");
 const s3 = new client_s3_1.S3Client({ region: "us-east-1" });
 const limit = (0, p_limit_1.default)(30); // ⭐ SAFE CONCURRENCY LIMIT
 async function fetchFromS3(key) {
@@ -41,6 +42,9 @@ async function fetchFromS3(key) {
     }
 }
 const handler = async (event) => {
+    const rejected = (0, engineKey_1.rejectWithoutEngineKey)(event.headers);
+    if (rejected)
+        return rejected;
     console.log("EVENT_RECEIVED", {
         hasBody: !!event.body,
         bodyLength: event.body?.length,
