@@ -22,7 +22,7 @@ async function main() {
 
   const response = await fetch(LAMBDA_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "x-api-key": process.env.ENGINE_API_KEY ?? "" },
     body: JSON.stringify({ keys })
   });
 

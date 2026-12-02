@@ -53,7 +53,7 @@ async function main() {
     const start = Date.now();
     const response = await (0, node_fetch_1.default)(LAMBDA_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-api-key": process.env.ENGINE_API_KEY ?? "" },
         body: JSON.stringify({ keys })
     });
     const json = await response.json();

@@ -1,5 +1,6 @@
 import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
 import pLimit from "p-limit";
+import { rejectWithoutEngineKey } from "./engineKey";
 
 const s3 = new S3Client({ region: "us-east-1" });
 const limit = pLimit(30); // ⭐ SAFE CONCURRENCY LIMIT
@@ -43,6 +44,9 @@ async function fetchFromS3(key: string) {
 }
 
 export const handler = async (event: any) => {
+  const rejected = rejectWithoutEngineKey(event.headers);
+  if (rejected) return rejected;
+
   console.log("EVENT_RECEIVED", {
     hasBody: !!event.body,
     bodyLength: event.body?.length,
